@@ -1,0 +1,41 @@
+# FAST training on a Kaggle T4 GPU (target: 1-2 h of training).
+# Same model as train_kaggle.yaml (configs/model_small.yaml, 3.37 M params, random init).
+# Differences: a 50 h random subset of train-clean-100 (all speakers), fewer epochs,
+# shorter warmup, more frequent checkpoints. Validation is unchanged: ALL of
+# dev-clean (speakers never seen in training), every epoch.
+#
+# The number of epochs is chosen from a speed measurement on the T4:
+#   python scripts/estimate_time.py --config configs/train_kaggle_fast.yaml --target-hours 1.5
+# and passed with --epochs N (the notebook's EPOCHS setting).
+
+model_config: configs/model_small.yaml
+
+data:
+  train_manifest: /kaggle/working/manifests/train.csv   # train-clean-100
+  val_manifest: /kaggle/working/manifests/val.csv       # dev-clean (all clips)
+  train_hours: 50.0          # random 50 h subset of the 100 h, all 251 speakers
+  subset_seed: 0             # same subset in every session (needed for exact resume)
+  max_duration: 20.0
+  max_batch_seconds: 400.0
+  max_batch_size: 64
+  val_batch_seconds: 800.0
+  num_workers: 4
+
+training:
+  output_dir: /kaggle/working/runs/fast_ctc
+  epochs: 10                 # placeholder - use the number estimate_time.py recommends
+  lr: 1.5e-3
+  weight_decay: 0.01
+  betas: [0.9, 0.98]
+  warmup_steps: 500          # ~1 epoch of the 50 h subset
+  min_lr_ratio: 0.02
+  grad_clip: 5.0
+  amp: true                  # fp16 mixed precision on GPU
+  sortagrad_epochs: 1
+  early_stopping_patience: 4
+  early_stopping_min_delta: 0.001
+  log_every: 50
+  checkpoint_every_minutes: 10
+  max_hours: 2.0             # hard stop (+ save last.pt) even if the estimate was too low
+  val_examples: 5
+  seed: 42

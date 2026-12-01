@@ -1,0 +1,31 @@
+# Small CNN + BiGRU + CTC speech recognizer, trained from scratch.
+# All weights are randomly initialized - nothing pretrained is loaded.
+model:
+  # Input features (must match src/features.py and Phase 4)
+  sample_rate: 16000
+  n_mels: 80
+
+  # Output vocabulary (must match configs/vocab_en.json: <blank>, space, ', a-z)
+  vocab_path: configs/vocab_en.json
+  vocab_size: 29
+
+  # CNN subsampling: 2 x Conv2d(3x3, stride 2) = exactly 4x fewer time frames
+  # (100 frames/s -> 25 frames/s). Do not change: Phase 4 showed the fastest
+  # speakers only have 1.05x the frames CTC needs after 4x reduction.
+  conv_channels: 32
+
+  # Linear projection from CNN output (32 ch x 20 freq = 640) to the encoder
+  proj_dim: 256
+
+  # Bidirectional GRU encoder
+  rnn_hidden: 192        # per direction -> 384 features per frame
+  rnn_layers: 5
+
+  dropout: 0.1
+
+  # SpecAugment (applied only in training mode)
+  freq_masks: 2
+  freq_width: 27
+  time_masks: 2
+  time_width: 40
+  time_ratio: 0.05

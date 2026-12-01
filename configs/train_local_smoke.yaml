@@ -1,0 +1,26 @@
+# Local CPU smoke test of the training pipeline on dev-clean manifests.
+# Runs a handful of steps + validation on a small subset. This checks that
+# everything works end to end; it is NOT real training.
+
+model_config: configs/model_small.yaml
+
+data:
+  train_manifest: data/manifests/train.csv
+  val_manifest: data/manifests/val.csv
+  max_duration: 6.0          # short clips only -> fast on CPU
+  max_batch_seconds: 40.0
+  max_batch_size: 16
+  val_batch_seconds: 120.0
+  num_workers: 0
+  limit_train: 150           # ~16 steps -> one complete epoch + validation
+  limit_val: 40
+
+training:
+  output_dir: checkpoints/local_smoke
+  epochs: 1
+  warmup_steps: 5
+  log_every: 5
+  checkpoint_every_minutes: 1000
+  early_stopping_patience: 3
+  amp: false
+  seed: 42

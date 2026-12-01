@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Large data - never commit audio datasets
+data/raw/
+data/processed/
+*.flac
+*.wav
+*.mp3
+*.tar.gz
+*.part
+# Manifests hold machine-specific absolute paths - regenerate per machine
+data/manifests/
+
+# Training outputs (the trained best_model.pt is published as a GitHub Release asset)
+checkpoints/
+logs/
+*.pt
+*.pth
+
+# Test / build caches
+.pytest_cache/
+*.egg-info/
+
+# Secrets - never commit credentials
+.env
+kaggle.json
+
+# Editors / OS
+.vscode/
+.idea/
+.ipynb_checkpoints/
+Thumbs.db
+.DS_Store
+
+# Kaggle upload package
+dist/

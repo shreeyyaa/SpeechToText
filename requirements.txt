@@ -1,0 +1,14 @@
+# Python 3.12. CPU-only PyTorch (local development). Install with:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+# torch and torchaudio versions must match (torchaudio 2.11 is the latest release).
+# All versions below are the ones the test suite was run with.
+torch==2.11.0
+torchaudio==2.11.1
+
+numpy==2.5.5
+soundfile==0.14.0   # reads/writes WAV and FLAC (audio loading; avoids torchaudio's torchcodec backend)
+PyYAML==6.0.4       # config files
+tqdm==4.70.1        # progress bars
+pandas==3.1.1       # manifest CSVs
+jiwer==4.0.0        # WER / CER evaluation (reference check for our own metrics)
+pytest==9.2.0       # tests

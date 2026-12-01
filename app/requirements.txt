@@ -1,0 +1,4 @@
+# Extra package for the web UI (app/app.py). Install on top of ../requirements.txt:
+#   .\.venv\Scripts\python.exe -m pip install -r app\requirements.txt
+# Gradio is only the user interface; speech recognition is our own model.
+gradio==6.32.0

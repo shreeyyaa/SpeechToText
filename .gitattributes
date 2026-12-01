@@ -1,0 +1,11 @@
+# Normalize line endings in the repository (the project is developed on Windows)
+* text=auto
+
+# Binary files - never convert line endings
+*.pt binary
+*.pth binary
+*.zip binary
+*.flac binary
+*.wav binary
+*.mp3 binary
+*.png binary
